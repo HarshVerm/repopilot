@@ -9,6 +9,8 @@ LANGUAGE_BY_EXTENSION = {
     ".jsx": "javascript",
     ".ts": "typescript",
     ".tsx": "tsx",
+    ".html": "html",
+    ".htm": "html",
     ".txt": "text",
     ".md": "markdown",
     ".markdown": "markdown",

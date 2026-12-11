@@ -43,6 +43,18 @@ def build_planner_input(
             "Context Pack exceeds configured token budget"
         )
 
+    context_files = context_pack.get(
+        "files",
+        [],
+    )
+    exact_existing_paths = list(
+        dict.fromkeys(
+            str(file_entry.get("path", "")).strip()
+            for file_entry in context_files
+            if str(file_entry.get("path", "")).strip()
+        )
+    )
+
     sections = [
         "Repository:",
         f"{owner}/{repo}",
@@ -68,12 +80,20 @@ def build_planner_input(
         f"Query: {context_pack.get('query', '')}",
         f"Estimated Tokens: {estimated_tokens}",
         "",
+        "Exact Existing Paths Available to the Planner:",
+        *(
+            [f"- {path}" for path in exact_existing_paths]
+            or ["- No existing paths were retrieved."]
+        ),
+        (
+            "Reference an existing file only by an exact path from this list. "
+            "Do not invent conventional files such as README.md. If the "
+            "required path is absent, set needs_more_context=true instead."
+        ),
+        "",
     ]
 
-    for file_entry in context_pack.get(
-        "files",
-        [],
-    ):
+    for file_entry in context_files:
         file_path = file_entry.get(
             "path",
             ""

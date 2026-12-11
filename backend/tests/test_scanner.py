@@ -66,7 +66,7 @@ def test_scanner_indexes_normal_tracked_file(
     assert files[0].size_bytes == len(content)
 
 
-def test_scanner_includes_tracked_text_and_markdown_files(
+def test_scanner_includes_tracked_text_markdown_and_html_files(
     tmp_path: Path,
 ):
     repo = tmp_path / "repo"
@@ -81,6 +81,11 @@ def test_scanner_includes_tracked_text_and_markdown_files(
         "README.md",
         b"# Repository context\n",
     )
+    write_file(
+        repo,
+        "card.html",
+        b"<article class=\"card\">Harsh</article>\n",
+    )
     init_git_repo(repo)
 
     files = {
@@ -90,6 +95,7 @@ def test_scanner_includes_tracked_text_and_markdown_files(
 
     assert files == {
         "README.md": "markdown",
+        "card.html": "html",
         "notes.txt": "text",
     }
 
